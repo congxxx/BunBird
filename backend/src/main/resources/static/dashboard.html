@@ -1,19 +1,44 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BunBird · 工作台</title><link rel="stylesheet" href="/dashboard.css?v=20261022-workbench"><script src="/dashboard.js?v=20261022-workbench" defer></script></head>
-<body><aside><a class="brand" href="#overview"><span class="logo">B</span> BunBird</a><p class="brand-note">智能体工作空间</p><nav aria-label="主导航"><p class="eyebrow">工作空间</p><a class="nav active" href="#overview">◫　工作台</a><a class="nav" href="#tasks">☷　任务记录</a><p class="eyebrow">资源管理</p><a class="nav" href="#accounts">◉　账号与渠道</a><a class="nav" href="#skills">◇　技能管理</a><p class="eyebrow">组织设置</p><a class="nav" href="#organization">♧　租户与成员</a></nav><div class="aside-foot">BunBird Console<br><small>连接飞书，协作执行</small></div></aside>
-<main><header class="topbar"><div><span class="muted">工作空间 / </span><strong id="page-name">工作台</strong></div><span id="connection" class="pill">尚未连接</span></header><nav id="page-tabs" aria-label="已打开页面" hidden></nav>
-<form id="login" class="panel account-form"><h2>登录 BunBird</h2><p class="muted">登录后仅显示你已加入租户的数据。登录状态保留在当前页面，8 小时后到期。</p><div class="account-fields">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BunBird · 工作台</title><link rel="stylesheet" href="/dashboard.css?v=20261213"><script src="/dashboard.js?v=20261213" defer></script></head>
+<body><aside><a class="brand" href="#overview"><svg aria-hidden="true" viewBox="0 0 100 80" fill="currentColor"><path d="M1 10Q35 18 61 44Q73 28 87 37L99 38L86 44Q75 72 39 64L9 79L25 59L5 57L36 51Q15 38 1 10Z"/><path opacity=".58" d="M38 15Q60 28 64 38L58 43Z"/></svg> BunBird</a><p class="brand-note">智能体工作空间</p><nav aria-label="主导航"><p class="eyebrow">工作空间</p><a class="nav active" href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>工作台</a><a class="nav" href="#tasks"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>任务记录</a><p class="eyebrow">资源管理</p><a class="nav" href="#accounts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM10 6h8v8M6 10v8h8"/></svg>账号与渠道</a><a class="nav" href="#skills"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>技能管理</a><p class="eyebrow">组织设置</p><a class="nav" href="#organization"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M9 3a4 4 0 1 0 .01 0M17 4a4 4 0 0 1 0 7M18 14q4 1 4 7"/></svg>租户与成员</a></nav><div class="aside-foot">BunBird Console<br><small>连接飞书，协作执行</small></div></aside>
+<main><header class="topbar"><div><span class="muted">工作空间 / </span><strong id="page-name">工作台</strong></div><span id="connection" class="pill">尚未连接</span></header>
+<form id="login" class="panel account-form"><div class="sky">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 100 80" fill="currentColor"><path d="M1 10Q35 18 61 44Q73 28 87 37L99 38L86 44Q75 72 39 64L9 79L25 59L5 57L36 51Q15 38 1 10Z"/><path opacity=".58" d="M38 15Q60 28 64 38L58 43Z"/></svg> BunBird</div>
+  <h1>智能体工作空间</h1>
+  <p>从飞书发起任务，在这里跟进执行进度。</p>
+  <svg aria-hidden="true" viewBox="0 0 480 400" preserveAspectRatio="none">
+    <circle cx="312" cy="156" r="83" fill="#ffdf98"/>
+    <path fill="#8bcac0" d="M0 195L81 164 170 201 218 186 278 206 403 151 480 184V400H0Z"/>
+    <path fill="#459c94" d="M0 172L84 202 180 267 272 227 368 212 480 156V400H0Z"/>
+    <path fill="#d1f1dc" d="M0 253H480V400H0Z"/>
+    <path fill="#92d4c1" d="M45 270H413L290 275ZM200 292H480L280 300ZM40 323H430L165 331Z"/>
+    <path fill="#126865" d="M0 222Q145 247 219 298L0 285ZM480 240Q346 264 295 312L480 297Z"/>
+    <path fill="#083f43" d="M0 288Q95 317 248 365L480 304V400H0Z"/>
+    <path fill="none" stroke="#146f69" stroke-width="1.6" stroke-dasharray="5 6" d="M-5 144C191 212 213 48 145 89S187 196 270 109"/>
+    <g transform="translate(256 34) rotate(-11 50 40)" color="#083f43"><svg aria-hidden="true" width="101" height="80" viewBox="0 0 100 80" fill="currentColor"><path d="M1 10Q35 18 61 44Q73 28 87 37L99 38L86 44Q75 72 39 64L9 79L25 59L5 57L36 51Q15 38 1 10Z"/><path opacity=".58" d="M38 15Q60 28 64 38L58 43Z"/></svg></g>
+  </svg>
+</div>
+<div class="credentials">
+<h2 id="auth-title">登录 BunBird</h2>
+<p class="muted">登录状态仅在当前页面有效，8 小时后过期。</p>
+<div class="account-fields">
 <label>登录方式<select id="login-mode"><option value="login">已有账号</option><option value="register">使用邀请码注册或加入</option><option value="bootstrap">首次设置管理员</option></select></label>
 <label>用户名<input id="username" required minlength="3" maxlength="80" autocomplete="username" placeholder="字母、数字或 _.@-"></label>
-<label>密码<input id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+<label>密码<input placeholder="请输入密码" id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
 <label id="invite-code-label" hidden>邀请码<input id="invite-code" maxlength="128" autocomplete="off"></label>
 <label id="bootstrap-token-label" hidden>本机管理员凭据<input id="token" type="password" autocomplete="off" placeholder="BUNBIRD_ADMIN_TOKEN"></label>
-</div><button id="login-submit">登录</button><p id="login-note" class="note"></p></form>
+</div><button id="login-submit">登录</button><p id="login-note" class="note" role="status"></p></div></form>
 <p id="error" role="alert" hidden></p>
 <div id="content" hidden><div class="workspace-toolbar"><div class="controls"><label for="tenant-select">当前租户</label><select id="tenant-select"></select><span id="tenant-role" class="muted"></span></div><div class="controls"><label for="days">统计范围</label><select id="days"><option value="7">最近 7 天</option><option value="30" selected>最近 30 天</option><option value="90">最近 90 天</option></select><button id="refresh" class="secondary">刷新</button><button id="logout" class="secondary">退出</button></div></div>
-<section id="overview"><div class="page-heading"><div><p class="eyebrow">WORKSPACE OVERVIEW</p><h1>工作台</h1><p class="muted">掌握执行进度、模型用量与团队资源。</p></div><span class="pill">当前租户</span></div><div class="quick-links"><a href="#tasks">查看任务 <span>追踪执行与结果 →</span></a><a href="#accounts">账号与渠道 <span>管理模型及额度 →</span></a><a href="#skills">技能管理 <span>查看可用技能 →</span></a></div>
-<div class="stats"><article class="panel"><p>已记录 Token</p><strong id="total">—</strong><small id="coverage">—</small></article><article class="panel"><p>输入 / 输出</p><strong id="io">—</strong><small>服务商返回的输入与输出计数</small></article><article class="panel"><p>缓存读取 / 写入</p><strong id="cache">—</strong><small>缓存计数单独呈现</small></article><article class="panel"><p>任务总数</p><strong id="count">—</strong><small id="running">—</small></article></div>
-<div class="charts"><article class="panel"><div class="section-title"><h2>每日消耗</h2><span class="muted">北京时间</span></div><div id="bars" class="bars" role="img" aria-label="每日 Token 用量"></div><div class="axis"><span id="start">—</span><span id="end">—</span></div></article><article class="panel"><h2>按模型统计</h2><div id="models"></div></article></div><p class="note">统计仅包含 BunBird 已收到的用量，不能代替服务商账单。失败或中断任务可能已产生消耗但未返回计数。套餐额度单独从官方接口查询，费用未接入。</p></section>
+<section id="overview"><div class="section-title"><h1>运行概览</h1><a href="#tasks">全部任务 →</a></div>
+<div id="states" aria-label="按状态查看任务"></div>
+<div class="stats">
+<article class="panel"><p>已记录 Token</p><strong id="total">—</strong><small id="coverage">—</small></article>
+<article class="panel"><p>输入 / 输出</p><strong id="io">—</strong><small>服务商返回的输入与输出计数</small></article>
+<article class="panel"><p>缓存读取 / 写入</p><strong id="cache">—</strong><small>缓存计数单独呈现</small></article>
+<article class="panel"><p>任务总数</p><strong id="count">—</strong><small>所选时间范围内</small></article></div>
+<div class="charts"><article class="panel"><div class="section-title"><h2>每日 Token 用量</h2><span class="muted">北京时间</span></div><div id="bars" class="bars" role="img" aria-label="每日 Token 用量"></div><div class="axis"><span id="start">—</span><span id="end">—</span></div></article>
+<article class="panel"><h2>模型用量占比</h2><div id="models"></div></article></div><p class="note">统计仅包含 BunBird 已收到的用量，不能代替服务商账单。失败或中断任务可能已产生消耗但未返回计数。套餐额度单独从官方接口查询，费用未接入。</p></section>
 <section id="accounts" hidden><div class="section-title"><h2>账号与渠道</h2><button id="account-add" type="button">添加账号</button></div>
 <form id="account-form" class="panel account-form" hidden autocomplete="off">
 <h2 id="account-form-title">添加账号</h2>

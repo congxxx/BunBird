@@ -9,7 +9,7 @@ function text(id, value) { $(id).textContent = value; }
 function node(tag, value, className) { const el=document.createElement(tag); if(value!=null)el.textContent=value; if(className)el.className=className; return el; }
 const navigation = [...document.querySelectorAll("aside .nav")];
 const pages={overview:"工作台",tasks:"任务记录",accounts:"账号与渠道",skills:"技能管理",organization:"租户与成员"};
-const openedPages=new Set(["overview"]);
+
 let taskRows=[],taskPage=0,taskDetailVersion=0;
 function selectNavigation(id) {
   navigation.forEach(link=>{const selected=link.hash===`#${id}`;link.classList.toggle("active",selected);if(selected)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");});
@@ -19,8 +19,6 @@ function followNavigationHash() {
   if(requested!==id)history.replaceState(null,"",`#${id}`);
   for(const key of Object.keys(pages))$(key).hidden=key!==id;
   selectNavigation(id);text("page-name",pages[id]);document.title=`${pages[id]} · BunBird`;
-  openedPages.add(id);$("page-tabs").replaceChildren(...[...openedPages].map(key=>{const link=node("a",pages[key]);link.href=`#${key}`;if(key===id){link.className="active";link.setAttribute("aria-current","page");}return link;}));
-  $("page-tabs").hidden=!credential;
   $("skill-detail").close();$("task-detail").close();skillDetailVersion++;taskDetailVersion++;
   window.scrollTo({top:0});
 }
@@ -70,16 +68,46 @@ function filterResources() {
   text("skill-summary",`显示 ${visibleSkills} / ${skills.length} 个导入技能 · 内置 1 个`);
 }
 for(const id of ["account-search","skill-search","skill-filter"])$(id).addEventListener("input",filterResources);
+function filterTasksByStatus(status){
+  $("task-search").value="";
+  $("task-filter").value=status;
+  taskPage=0;
+  renderTasks();
+}
+document.querySelector('#overview .section-title a[href="#tasks"]').onclick=()=>filterTasksByStatus("all");
+// Keep the filter links stable during automatic refreshes.
+for(const status of ["RUNNING","QUEUED","SUCCEEDED","FAILED","WAITING_QUOTA","CANCELLED"]){
+  const link=node("a",null,status);
+  link.href="#tasks";
+  const value=node("strong","0");
+  value.id="sum-"+status;
+  link.append(node("span",stateNames[status]),value);
+  link.onclick=()=>filterTasksByStatus(status);
+  $("states").append(link);
+}
 function render(data) {
   text("total",fmt(data.usage.total)); text("io",`${fmt(data.usage.input)} / ${fmt(data.usage.output)}`);
   text("cache",`${fmt(data.usage.cacheRead)} / ${fmt(data.usage.cacheWrite)}`);
   text("count",fmt(data.tasks));text("coverage",`${data.reportedTasks} / ${data.tasks} 个任务返回了用量`);
-  text("running",`执行中 ${data.statuses.RUNNING||0} · 完成 ${data.statuses.SUCCEEDED||0} · 等待额度 ${data.statuses.WAITING_QUOTA||0} · 中断 ${data.statuses.CANCELLED||0}`);
+  for(const status of Object.keys(stateNames)){
+    text("sum-"+status,fmt(data.statuses[status]||0));
+  }
   $("bars").replaceChildren(); const max=Math.max(1,...data.daily.map(d=>d.usage.total));
-  data.daily.forEach(d=>{const bar=node("div",null,"bar");bar.style.height=`${Math.max(d.usage.total?2:0,100*d.usage.total/max)}%`;bar.title=`${d.date}：${fmt(d.usage.total)} Token`;$("bars").append(bar);});
+  if(!data.daily.some(d=>d.usage.total)) $("bars").append(node("span","所选时段暂无用量","muted"));
+  else data.daily.forEach(d=>{const bar=node("div",null,"bar");bar.style.height=`${Math.max(d.usage.total?2:0,100*d.usage.total/max)}%`;bar.title=`${d.date}：${fmt(d.usage.total)} Token`;$("bars").append(bar);});
   text("start",data.daily[0]?.date||"");text("end",data.daily.at(-1)?.date||"");
-  $("bars").setAttribute("aria-label",data.daily.map(d=>`${d.date} ${d.usage.total} Token`).join("；"));
-  $("models").replaceChildren();data.models.forEach(m=>{const row=node("div",null,"model-row");row.append(node("span",m.model),node("b",fmt(m.usage.total)));$("models").append(row);});
+  $("bars").setAttribute("aria-label",data.daily.map(d=>`${d.date} ${d.usage.total} Token`).join("；") || "暂无用量");
+  $("models").replaceChildren();
+  for(const m of [...data.models].sort((a,b)=>b.usage.total-a.usage.total)){
+    const row=node("div",null,"model-row");
+    const share=data.usage.total ? m.usage.total/data.usage.total : 0;
+    const meter=node("progress");
+    meter.value=share;
+    meter.setAttribute("aria-label",m.model+" 用量占比");
+    row.append(node("span",m.model),node("b",fmt(m.usage.total)),
+      meter,node("small",data.usage.total?(100*share).toFixed(1)+"%":"—"));
+    $("models").append(row);
+  }
   if(!data.models.length)$("models").append(node("p","暂无已上报的用量","muted"));
 
   taskRows=data.recent;renderTasks();
@@ -359,7 +387,7 @@ async function loadMembers() {
   }));
 }
 function clearTenantView() {
-  taskRows=[];taskPage=0;taskDetailVersion++;$("task-detail").close();$("skill-detail").close();$("page-tabs").hidden=true;
+  taskRows=[];taskPage=0;taskDetailVersion++;$("task-detail").close();$("skill-detail").close();
   for(const id of ["task-search","account-search","skill-search"])$(id).value="";$("task-filter").value="all";$("skill-filter").value="all";
   generation++;pending=false;quotaPending=false;accountsPending=false;skillsPending=false;$("content").hidden=true;closeAccountForm();skillDetailVersion++;$("skill-detail").hidden=true;
   for(const id of ["account-list","skill-list","member-list","task-list","invite-result","feishu-result","organization-message","account-saved","skill-message","quota","models","bars","task-detail-prompt","task-detail-result","task-detail-meta","skill-instructions"])$(id).replaceChildren();
@@ -372,6 +400,10 @@ async function useSession(session,preferred) {
 $("login-mode").onchange=()=>{
   const mode=$("login-mode").value;$("invite-code-label").hidden=mode!=="register";$("invite-code").required=mode==="register";
   $("bootstrap-token-label").hidden=mode!=="bootstrap";$("token").required=mode==="bootstrap";
+  text("login-note","");
+  text("auth-title",{login:"登录 BunBird",register:"注册并加入团队",bootstrap:"创建首位管理员"}[mode]);
+  $("password").autocomplete=mode==="login"?"current-password":"new-password";
+  $("password").placeholder=mode==="login"?"请输入密码":"至少 12 个字符";
   $("password").minLength=mode==="login"?1:12;text("login-submit",mode==="login"?"登录":mode==="register"?"注册并加入":"创建管理员");
 };
 $("login").addEventListener("submit",async event=>{
